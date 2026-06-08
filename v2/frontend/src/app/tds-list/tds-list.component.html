@@ -1,0 +1,8 @@
+<div *ngIf="isLoading">Chargement...</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+<div *ngFor="let td of tds">
+  <h3>{{ td.created_at | date }}</h3>
+  <p><strong>Prompt:</strong> {{ td.prompt }}</p>
+  <p><strong>Chapitre:</strong> {{ td.chapitre }}</p>
+  <p>{{ td.generated_td }}</p>
+</div>

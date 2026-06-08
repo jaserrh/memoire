@@ -1,0 +1,67 @@
+<div class="page-container">
+  <div class="card">
+    <div class="card-header">
+      <lucide-icon name="clipboard-list" [size]="24"></lucide-icon>
+      <h2>Mes corrections d'examens</h2>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state">
+      <lucide-icon name="loader-2" [size]="24" class="spin"></lucide-icon>
+      <span>Chargement...</span>
+    </div>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div *ngIf="!isLoading && evaluations.length === 0 && !errorMessage" class="empty-state">
+      <lucide-icon name="clipboard-list" [size]="40"></lucide-icon>
+      <p>Aucune correction pour le moment</p>
+      <button class="btn-primary" routerLink="/exam-evaluation" style="width: auto;">
+        <lucide-icon name="plus" [size]="16"></lucide-icon> Nouvelle correction
+      </button>
+    </div>
+
+    <div *ngFor="let evaluation of evaluations" class="evaluation-card">
+      <div class="eval-header">
+        <div class="eval-info">
+          <span class="eval-date">{{ evaluation.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+          <span class="eval-matiere">{{ evaluation.matiere }}</span>
+        </div>
+      </div>
+
+      <div *ngIf="parseEvaluation(evaluation.generated_evaluation) as parsed">
+        <div class="eval-summary">
+          <div class="student-name">{{ parsed.nom_etudiant }}</div>
+          <div class="note-badge">
+            <span class="note">{{ parsed.note_finale }}</span>
+            <span class="bareme">/ {{ parsed.bareme_total }}</span>
+          </div>
+        </div>
+
+        <p class="appreciation">{{ parsed.appreciation_generale }}</p>
+
+        <div *ngFor="let ex of parsed.exercices" class="exercice-item">
+          <div class="ex-row">
+            <strong>Exercice {{ ex.numero }}<span *ngIf="ex.titre"> — {{ ex.titre }}</span></strong>
+            <span class="ex-score">{{ ex.points_obtenus }}/{{ ex.points_max }} pts</span>
+          </div>
+          <div *ngFor="let sq of ex.sous_questions" class="sq-row">
+            <span class="sq-icon" [class.correct]="sq.est_correct" [class.incorrect]="!sq.est_correct">
+              {{ sq.est_correct ? '✓' : '✗' }}
+            </span>
+            <span>Q{{ sq.numero }}: {{ sq.points_obtenus }}/{{ sq.points_max }} pts</span>
+            <span class="sq-comment">{{ sq.commentaire }}</span>
+          </div>
+        </div>
+
+        <div *ngIf="parsed.points_forts?.length > 0" class="feedback positive">
+          <strong>Points forts :</strong>
+          <ul><li *ngFor="let pf of parsed.points_forts">{{ pf }}</li></ul>
+        </div>
+        <div *ngIf="parsed.points_a_ameliorer?.length > 0" class="feedback negative">
+          <strong>À améliorer :</strong>
+          <ul><li *ngFor="let pa of parsed.points_a_ameliorer">{{ pa }}</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

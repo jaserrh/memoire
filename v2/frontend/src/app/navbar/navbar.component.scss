@@ -1,0 +1,40 @@
+/* Tailwind CSS Navbar - Custom styles if needed */
+
+/* Any additional custom styles can go here */
+/* Most styling is now handled by Tailwind classes in the template */
+
+.auth-btn,
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.signup-btn {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.mobile-menu-toggle {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .navbar-links {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: block;
+  }
+
+  .nav-text {
+    display: none;
+  }
+
+  .auth-btn span,
+  .user-btn span {
+    display: none;
+  }
+}

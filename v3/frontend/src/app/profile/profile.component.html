@@ -1,0 +1,174 @@
+<div class="profile-container">
+  <div *ngIf="profile && profile.user">
+    <!-- Profile Header -->
+    <div class="mb-4 sm:mb-6">
+      <div class="flex items-center space-x-2 sm:space-x-3">
+        <lucide-icon name="user" class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600"></lucide-icon>
+        <span class="text-lg sm:text-xl font-semibold text-gray-900">Profile Settings</span>
+      </div>
+    </div>
+    <app-test></app-test>
+
+    <!-- Profile Content -->
+    <div class="max-h-[80vh] overflow-y-auto pr-2">
+      <form class="space-y-6 sm:space-y-8" (ngSubmit)="updateProfile()" enctype="multipart/form-data">
+
+        <!-- Profile Picture Section -->
+        <div class="bg-gray-50 rounded-lg p-4 sm:p-6">
+          <h2 class="flex items-center space-x-2 text-base sm:text-lg font-semibold text-gray-900 mb-4">
+            <lucide-icon name="camera" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-600"></lucide-icon>
+            <span>Profile Picture</span>
+          </h2>
+
+          <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-6">
+            <!-- Avatar Display -->
+            <div class="relative">
+              <img
+                *ngIf="previewUrl || profile?.profile?.avatar"
+                [src]="previewUrl || profile?.profile?.avatar"
+                alt="Profile Avatar"
+                class="w-24 h-24 sm:w-32 sm:h-32 rounded-full object-cover border-4 border-white shadow-lg"
+                (error)="onImageError($event)">
+              <div
+                *ngIf="!previewUrl && !profile?.profile?.avatar"
+                class="w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gray-200 flex items-center justify-center border-4 border-white shadow-lg">
+                <lucide-icon name="user" class="w-12 h-12 sm:w-16 sm:h-16 text-gray-400"></lucide-icon>
+              </div>
+            </div>
+
+            <!-- Avatar Actions -->
+            <div class="flex flex-col gap-2">
+              <input
+                type="file"
+                id="avatar"
+                name="avatar"
+                class="hidden"
+                (change)="onFileSelected($event)"
+                accept="image/*">
+              <button type="button" (click)="triggerFileInput()" class="btn-secondary flex items-center gap-2 text-sm">
+                <lucide-icon name="upload" class="w-4 h-4"></lucide-icon>
+                <span>{{ profile.profile.avatar ? 'Change Picture' : 'Upload Picture' }}</span>
+              </button>
+              <button
+                *ngIf="profile.profile.avatar && !previewUrl"
+                type="button"
+                (click)="removeCurrentAvatar()"
+                class="btn-secondary text-red-600 hover:text-red-700 flex items-center gap-2 text-sm">
+                <lucide-icon name="trash-2" class="w-4 h-4"></lucide-icon>
+                <span>Remove</span>
+              </button>
+              <button
+                *ngIf="previewUrl"
+                type="button"
+                (click)="clearSelectedAvatar()"
+                class="btn-secondary flex items-center gap-2 text-sm">
+                <lucide-icon name="x" class="w-4 h-4"></lucide-icon>
+                <span>Cancel</span>
+              </button>
+              <p class="text-xs text-gray-500">Max 5MB. JPEG, PNG, GIF, WebP</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Basic Information Section -->
+        <div class="bg-white rounded-lg border border-gray-200 p-4 sm:p-6">
+          <h2 class="flex items-center space-x-2 text-base sm:text-lg font-semibold text-gray-900 mb-4">
+            <lucide-icon name="user" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-600"></lucide-icon>
+            <span>Basic Information</span>
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <div class="relative">
+                <input
+                  type="text"
+                  name="firstName"
+                  [(ngModel)]="profile.user.first_name"
+                  placeholder="Enter first name"
+                  class="form-input pr-10">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                  <lucide-icon name="user" class="w-4 h-4 text-gray-400"></lucide-icon>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <div class="relative">
+                <input
+                  type="text"
+                  name="lastName"
+                  [(ngModel)]="profile.user.last_name"
+                  placeholder="Enter last name"
+                  class="form-input pr-10">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                  <lucide-icon name="user" class="w-4 h-4 text-gray-400"></lucide-icon>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email Address</label>
+              <div class="relative">
+                <input
+                  type="email"
+                  name="email"
+                  [(ngModel)]="profile.user.email"
+                  placeholder="Enter email address"
+                  class="form-input pr-10">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                  <lucide-icon name="mail" class="w-4 h-4 text-gray-400"></lucide-icon>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Phone Number</label>
+              <div class="relative">
+                <input
+                  type="text"
+                  name="phoneNumber"
+                  [(ngModel)]="profile.profile.phone_number"
+                  placeholder="Enter phone number"
+                  class="form-input pr-10">
+                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+                  <lucide-icon name="phone" class="w-4 h-4 text-gray-400"></lucide-icon>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Messages -->
+        <div *ngIf="errorMessage" class="flex items-center gap-2 p-3 bg-red-50 border border-red-200 rounded-lg text-red-800">
+          <lucide-icon name="alert-circle" class="w-5 h-5 text-red-600 flex-shrink-0"></lucide-icon>
+          <span class="text-sm">{{ errorMessage }}</span>
+        </div>
+
+        <!-- Success Message -->
+        <div *ngIf="successMessage" class="flex items-center gap-2 p-3 bg-green-50 border border-green-200 rounded-lg text-green-800">
+          <lucide-icon name="check" class="w-5 h-5 text-green-600 flex-shrink-0"></lucide-icon>
+          <span class="text-sm">{{ successMessage }}</span>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="flex justify-end pt-4 border-t border-gray-200">
+          <button type="submit" [disabled]="isSubmitting" class="btn-primary flex items-center gap-2">
+            <lucide-icon name="save" class="w-5 h-5"></lucide-icon>
+            <span *ngIf="!isSubmitting">Save Changes</span>
+            <span *ngIf="isSubmitting">Saving...</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="!profile || !profile.user" class="flex items-center justify-center py-12">
+    <div class="text-center">
+      <div class="w-8 h-8 border-2 border-gray-300 border-t-gray-600 rounded-full animate-spin mx-auto mb-4"></div>
+      <p class="text-gray-600">Loading profile...</p>
+    </div>
+  </div>
+</div>

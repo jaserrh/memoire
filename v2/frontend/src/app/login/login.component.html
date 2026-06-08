@@ -1,0 +1,88 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center p-2 sm:p-4">
+  <div class="bg-white rounded-lg border border-gray-200 shadow-sm w-full max-w-md">
+    <!-- Header -->
+    <div class="px-3 sm:px-6 py-3 sm:py-4 border-b border-gray-200 text-center">
+      <div class="flex items-center justify-center space-x-2 sm:space-x-3 mb-3 sm:mb-4">
+        <lucide-icon name="search" class="w-6 h-6 sm:w-8 sm:h-8 text-gray-600"></lucide-icon>
+        <span class="text-lg sm:text-2xl font-bold text-gray-900">Job Portal</span>
+      </div>
+      <div class="flex items-center justify-center space-x-1.5 sm:space-x-2 mb-1.5 sm:mb-2">
+        <lucide-icon name="user" class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600"></lucide-icon>
+        <h2 class="text-base sm:text-xl font-semibold text-gray-900">Welcome Back</h2>
+      </div>
+      <p class="text-xs sm:text-sm text-gray-600">Sign in to access your Morgage AI assistant</p>
+    </div>
+
+    <!-- Form -->
+    <div class="px-3 sm:px-6 py-3 sm:py-4">
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="space-y-4 sm:space-y-6">
+        <!-- Username Field -->
+        <div class="form-group">
+          <label for="username" class="form-label">Username</label>
+          <div class="relative">
+            <input
+              id="username"
+              type="text"
+              formControlName="username"
+              placeholder="Enter your username"
+              autocomplete="username"
+              class="form-input pr-10">
+            <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+              <lucide-icon name="user" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+            </div>
+          </div>
+          <div *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched"
+               class="text-red-500 text-xs sm:text-sm mt-1">
+            {{ getErrorMessage('username') }}
+          </div>
+        </div>
+        <!-- Password Field -->
+        <div class="form-group">
+          <label for="password" class="form-label">Password</label>
+          <div class="relative">
+            <input
+              id="password"
+              type="password"
+              formControlName="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              class="form-input pr-10">
+            <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+              <lucide-icon name="lock" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+            </div>
+          </div>
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched"
+               class="text-red-500 text-xs sm:text-sm mt-1">
+            {{ getErrorMessage('password') }}
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-3 bg-red-50 border border-red-200 rounded-lg">
+          <lucide-icon name="alert-circle" class="w-4 h-4 sm:w-5 sm:h-5 text-red-500 flex-shrink-0"></lucide-icon>
+          <span class="text-xs sm:text-sm text-red-700">{{ errorMessage }}</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          class="w-full btn-primary flex items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-base"
+          [disabled]="isLoading">
+          <lucide-icon *ngIf="!isLoading" name="log-in" class="w-4 h-4 sm:w-5 sm:h-5"></lucide-icon>
+          <div *ngIf="isLoading" class="w-3.5 h-3.5 sm:w-4 sm:h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+          <span>{{ isLoading ? 'Signing In...' : 'Sign In to Continue' }}</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Sign Up Link -->
+    <div class="px-3 sm:px-6 py-3 sm:py-4 border-t border-gray-200 text-center">
+      <p class="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">New to Job Portal?</p>
+      <a routerLink="/signup" class="btn-secondary flex items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-base">
+        <lucide-icon name="user-plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+        <span>Create Account</span>
+      </a>
+    </div>
+  </div>
+</div>
+  

@@ -1,0 +1,11 @@
+source venv/bin/activate
+cd backend
+python manage.py runserver 0.0.0.0:8000
+
+source venv/bin/activate
+cd backend
+celery -A backend worker --loglevel=info --pool=solo
+
+source venv/bin/activate
+cd backend
+chroma run --host 127.0.0.1 --port 8001 --path ./chroma_server_data

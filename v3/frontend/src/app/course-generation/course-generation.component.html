@@ -1,0 +1,36 @@
+<div class="page-container">
+  <div class="card">
+    <div class="card-header">
+      <lucide-icon name="library-big" [size]="24"></lucide-icon>
+      <h2>Génération de Cours</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Sujet du cours</label>
+      <textarea [(ngModel)]="text" placeholder="Ex: Les Large Language Models..." rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Plan / Instructions</label>
+      <textarea [(ngModel)]="plan" placeholder="Ex: Introduction, 3 chapitres, conclusion..." rows="6"></textarea>
+    </div>
+
+    <button class="btn-primary" (click)="genererCourse()" [disabled]="isLoading">
+      <lucide-icon name="zap" [size]="18" *ngIf="!isLoading"></lucide-icon>
+      <lucide-icon name="loader-2" [size]="18" *ngIf="isLoading" class="spin"></lucide-icon>
+      {{ isLoading ? 'Génération en cours...' : 'Générer Cours' }}
+    </button>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <div class="card result-card" *ngIf="courseResult">
+    <div class="card-header">
+      <lucide-icon name="check-circle" [size]="24"></lucide-icon>
+      <h2>Résultat</h2>
+    </div>
+    <div class="result-content">
+      <pre>{{ courseResult }}</pre>
+    </div>
+  </div>
+</div>

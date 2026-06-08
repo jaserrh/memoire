@@ -1,0 +1,36 @@
+<div class="page-container">
+  <div class="card">
+    <div class="card-header">
+      <lucide-icon name="file-code" [size]="24"></lucide-icon>
+      <h2>Générer un TP</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Prompt</label>
+      <textarea [(ngModel)]="prompt" placeholder="Décrivez le TP que vous souhaitez générer..." rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Chapitre</label>
+      <textarea [(ngModel)]="chapitre" placeholder="Collez le contenu du chapitre ici..." rows="6"></textarea>
+    </div>
+
+    <button class="btn-primary" (click)="genererTp()" [disabled]="isLoading">
+      <lucide-icon name="zap" [size]="18" *ngIf="!isLoading"></lucide-icon>
+      <lucide-icon name="loader-2" [size]="18" *ngIf="isLoading" class="spin"></lucide-icon>
+      {{ isLoading ? 'Génération en cours...' : 'Générer TP' }}
+    </button>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <div class="card result-card" *ngIf="tpResult">
+    <div class="card-header">
+      <lucide-icon name="check-circle" [size]="24"></lucide-icon>
+      <h2>Résultat</h2>
+    </div>
+    <div class="result-content">
+      <pre>{{ tpResult }}</pre>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,183 @@
+<div>
+
+    <!-- STEP 1 : Tous les paramètres -->
+  <div *ngIf="currentStep === 1">
+    <h2>Génération d'examen</h2>
+
+    <div>
+      <label>Prompt</label>
+      <textarea
+        [(ngModel)]="prompt"
+        placeholder="Décrivez le type d'examen souhaité...">
+      </textarea>
+    </div>
+
+    <div>
+      <label>Chapitre</label>
+      <textarea
+        [(ngModel)]="chapitre"
+        placeholder="Collez le contenu du chapitre ici...">
+      </textarea>
+    </div>
+
+    <div>
+      <label>Matière</label>
+      <input type="text" [(ngModel)]="matiere" placeholder="Ex: Intelligence Artificielle" />
+    </div>
+
+    <div>
+      <label>Classe</label>
+      <input type="text" [(ngModel)]="classe" placeholder="Ex: MRSIM 1 A" />
+    </div>
+
+    <div>
+      <label>Durée</label>
+      <input type="text" [(ngModel)]="duree" placeholder="Ex: 1h30" />
+    </div>
+
+    <div>
+      <label>Nombre d'exercices</label>
+      <input type="number" [(ngModel)]="nombre_exercices" min="1" />
+    </div>
+
+    <div>
+      <label>Barème total</label>
+      <input type="number" [(ngModel)]="bareme" min="1" />
+    </div>
+
+    <div>
+      <label>Type d'épreuve</label>
+      <select [(ngModel)]="type_epreuve">
+        <option value="Examen Session Principale">Examen Session Principale</option>
+        <option value="Examen Session Rattrapage">Examen Session Rattrapage</option>
+        <option value="Devoir Surveillé">Devoir Surveillé</option>
+        <option value="Contrôle Continu">Contrôle Continu</option>
+      </select>
+    </div>
+
+    <div>
+      <label>
+        <input type="checkbox" [(ngModel)]="documents_autorises" />
+        Documents autorisés
+      </label>
+    </div>
+
+    <button (click)="genererExam()" [disabled]="!prompt.trim() || !chapitre.trim()">
+      Générer l'examen
+    </button>
+  </div>
+
+
+  <!-- Loading -->
+  <p *ngIf="isLoading">Génération de l'examen en cours...</p>
+
+  <!-- Erreur -->
+  <p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <!-- STEP 3 : Résultat éditable -->
+  <div *ngIf="currentStep === 3 && examResult" class="exam-result">
+
+    <!-- En-tête éditable -->
+    <div class="exam-header">
+      <input type="text" [(ngModel)]="examResult.institution" class="institution-input" />
+      <div class="metadata">
+        <div class="meta-row">
+          <span class="meta-label">Type d'épreuve</span>
+          <input type="text" [(ngModel)]="examResult.type_epreuve" class="meta-input" />
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Enseignant(e)</span>
+          <input type="text" [(ngModel)]="examResult.enseignant" class="meta-input" />
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Matière</span>
+          <input type="text" [(ngModel)]="examResult.matiere" class="meta-input" />
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Année Universitaire</span>
+          <input type="text" [(ngModel)]="examResult.annee_universitaire" class="meta-input" />
+          <span class="meta-label" style="margin-left: 1rem;">Semestre</span>
+          <input type="text" [(ngModel)]="examResult.semestre" class="meta-input-small" />
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Classe</span>
+          <input type="text" [(ngModel)]="examResult.classe" class="meta-input" />
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Documents</span>
+          <input type="text" [(ngModel)]="examResult.documents_autorises" class="meta-input" />
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Durée</span>
+          <input type="text" [(ngModel)]="examResult.duree" class="meta-input" />
+        </div>
+      </div>
+    </div>
+
+    <hr class="separator" />
+
+        <!-- Exercices éditables -->
+    <div *ngFor="let exercice of examResult.exercices; let i = index" class="exercice">
+      <div class="exercice-header">
+        <h3>Exercice {{ exercice.numero }}</h3>
+        <input type="number" [(ngModel)]="exercice.points_total" class="points-input" /> pts
+        <button (click)="supprimerExercice(i)" *ngIf="examResult.exercices.length > 1">Supprimer exercice</button>
+      </div>
+      <input *ngIf="exercice.titre" type="text" [(ngModel)]="exercice.titre" class="titre-input" placeholder="Titre de l'exercice" />
+
+      <div *ngFor="let sq of exercice.sous_questions; let j = index" class="sous-question">
+        <span class="sq-numero">{{ sq.numero }})</span>
+        <textarea [(ngModel)]="sq.enonce" class="enonce-input"></textarea>
+        <div class="sq-points">
+          <input type="number" [(ngModel)]="sq.points" class="points-input" /> pts
+          <button (click)="supprimerSousQuestion(i, j)" *ngIf="exercice.sous_questions.length > 1">Supprimer</button>
+        </div>
+      </div>
+
+      <button (click)="ajouterSousQuestion(i)">+ Ajouter une sous-question</button>
+
+      <hr class="separator" />
+    </div>
+
+    <button (click)="ajouterExercice()">+ Ajouter un exercice</button>
+
+
+    
+    <button (click)="validerExam()">Valider l'examen</button>
+
+  </div>
+  <!-- STEP 4 : Aperçu final -->
+<div *ngIf="currentStep === 4 && examResult" class="exam-preview">
+  <h2>Aperçu final de l'examen</h2>
+
+  <div class="exam-document">
+    <h3 class="text-center">{{ examResult.institution }}</h3>
+    <div class="metadata">
+      <p><strong>Type d'épreuve :</strong> {{ examResult.type_epreuve }}</p>
+      <p><strong>Enseignant(e) :</strong> {{ examResult.enseignant }}</p>
+      <p><strong>Matière :</strong> {{ examResult.matiere }}</p>
+      <p><strong>Année Universitaire :</strong> {{ examResult.annee_universitaire }} — Semestre {{ examResult.semestre }}</p>
+      <p><strong>Classe :</strong> {{ examResult.classe }}</p>
+      <p><strong>Documents :</strong> {{ examResult.documents_autorises }}</p>
+      <p><strong>Durée :</strong> {{ examResult.duree }}</p>
+    </div>
+
+    <hr />
+
+    <div *ngFor="let exercice of examResult.exercices" class="exercice-preview">
+      <h4>Exercice {{ exercice.numero }} : {{ exercice.titre }} ({{ exercice.points_total }} pts)</h4>
+      <div *ngFor="let sq of exercice.sous_questions" style="margin-left: 1rem;">
+        <p>{{ sq.numero }}) {{ sq.enonce }} <em>({{ sq.points }} pts)</em></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button (click)="retourStep3()">Modifier</button>
+    <button routerLink="/exams-list">Voir mes examens</button>
+  </div>
+</div>
+
+
+
+</div>

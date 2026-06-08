@@ -1,0 +1,119 @@
+.page-container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: var(--bg-secondary, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  color: var(--text-primary, #111827);
+  h2 { margin: 0; font-size: 20px; font-weight: 600; }
+}
+
+.form-group {
+  margin-bottom: 16px; flex: 1;
+  label { display: block; font-size: 14px; font-weight: 500; color: var(--text-primary, #374151); margin-bottom: 6px; }
+  textarea, input {
+    width: 100%; padding: 12px; border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;
+    background: var(--bg-primary, #f9fafb); color: var(--text-primary, #111827); box-sizing: border-box;
+    &:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+    &::placeholder { color: var(--text-secondary, #9ca3af); }
+  }
+}
+
+.form-row { display: flex; gap: 16px; }
+
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px 20px; background: #6366f1; color: white;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer;
+  &:hover:not(:disabled) { background: #4f46e5; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; background: var(--bg-primary, #f3f4f6); color: var(--text-primary, #374151);
+  border: 1px solid var(--border-color, #d1d5db); border-radius: 8px; font-size: 14px; cursor: pointer;
+  &:hover { background: var(--bg-hover, #e5e7eb); }
+}
+
+.error {
+  margin-top: 12px; padding: 10px 14px; background: #fef2f2;
+  color: #dc2626; border: 1px solid #fecaca; border-radius: 8px; font-size: 14px;
+}
+
+.separator { border: none; border-top: 1px solid var(--border-color, #e5e7eb); margin: 20px 0; }
+
+// Result
+.result-header {
+  display: flex; justify-content: space-between; align-items: center;
+  .student-info { h3 { margin: 0 0 4px; font-size: 18px; } span { color: var(--text-secondary, #6b7280); font-size: 14px; } }
+}
+
+.note-badge {
+  background: #6366f1; color: white; padding: 12px 20px; border-radius: 12px; text-align: center;
+  .note { font-size: 28px; font-weight: 700; }
+  .bareme { font-size: 16px; opacity: 0.8; }
+}
+
+.exercice-correction {
+  margin-bottom: 20px; padding: 16px; background: var(--bg-primary, #f9fafb);
+  border-radius: 8px; border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.ex-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+  h4 { margin: 0; font-size: 15px; font-weight: 600; }
+  .ex-score { font-weight: 600; color: #6366f1; font-size: 14px; }
+}
+
+.sq-correction { margin-bottom: 12px; padding: 10px; background: var(--bg-secondary, #fff); border-radius: 6px; }
+
+.sq-header {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
+  .sq-score { margin-left: auto; font-size: 13px; color: var(--text-secondary, #6b7280); }
+}
+
+.sq-badge {
+  width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: 700;
+  &.correct { background: #d1fae5; color: #059669; }
+  &.incorrect { background: #fee2e2; color: #dc2626; }
+}
+
+.sq-details p { font-size: 13px; line-height: 1.6; margin: 2px 0; color: var(--text-primary, #374151); }
+.commentaire { color: var(--text-secondary, #6b7280) !important; font-style: italic; }
+
+.ex-commentaire { font-size: 13px; color: var(--text-secondary, #6b7280); font-style: italic; margin-top: 8px; }
+
+.appreciation {
+  h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  p { font-size: 14px; line-height: 1.6; }
+}
+
+.feedback-section {
+  margin-top: 16px;
+  h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px;
+    &.positive { color: #059669; }
+    &.negative { color: #dc2626; }
+  }
+  ul { margin: 0; padding-left: 20px; li { font-size: 14px; line-height: 1.6; } }
+}
+
+.actions-row { display: flex; gap: 12px; margin-top: 20px; }
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

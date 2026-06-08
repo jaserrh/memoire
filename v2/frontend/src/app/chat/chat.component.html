@@ -1,0 +1,121 @@
+<div class="flex h-screen bg-gray-50">
+
+  <!-- Sidebar: liste des conversations -->
+  <div class="w-64 bg-white border-r border-gray-200 flex flex-col">
+    <div class="p-4 border-b border-gray-200">
+      <button (click)="newConversation()"
+        class="w-full py-2 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium">
+        + Nouveau cours
+      </button>
+    </div>
+    <div class="flex-1 overflow-y-auto">
+      <div *ngFor="let conv of conversations"
+        (click)="selectConversation(conv)"
+        [class.bg-blue-50]="conv.id === conversationId"
+        class="p-3 border-b border-gray-100 cursor-pointer hover:bg-gray-50 text-sm text-gray-700 truncate">
+        Conversation #{{ conv.id }} &mdash; {{ conv.created_at | date:'short' }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Zone principale -->
+  <div class="flex-1 flex flex-col">
+
+    <!-- Course Loading State -->
+<div *ngIf="!courseLoaded" class="flex-1 flex items-center justify-center p-4">
+  <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-8">
+    <div class="text-center mb-6">
+      <h2 class="text-2xl font-bold text-gray-800">Study With Me</h2>
+      <p class="text-gray-500 mt-2">Chargez votre cours pour commencer</p>
+    </div>
+
+    <!-- Onglets: Texte ou PDF -->
+    <div class="flex mb-4 border-b border-gray-200">
+      <button (click)="inputMode='text'"
+        [class]="inputMode === 'text' ? 'px-4 py-2 border-b-2 border-blue-600 text-blue-600 font-medium' : 'px-4 py-2 text-gray-500'">
+        Coller un texte
+      </button>
+      <button (click)="inputMode='pdf'"
+        [class]="inputMode === 'pdf' ? 'px-4 py-2 border-b-2 border-blue-600 text-blue-600 font-medium' : 'px-4 py-2 text-gray-500'">
+        Uploader un PDF
+      </button>
+    </div>
+
+    <!-- Mode Texte -->
+    <div *ngIf="inputMode === 'text'">
+      <textarea [(ngModel)]="courseText" rows="10" placeholder="Collez le contenu de votre cours ici..."
+        class="w-full p-4 border border-gray-300 rounded-xl bg-gray-50 text-gray-800 focus:ring-2 focus:ring-blue-500 resize-none">
+      </textarea>
+      <button (click)="loadCourse()" [disabled]="loading || !courseText.trim()"
+        class="w-full mt-4 py-3 px-6 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold rounded-xl">
+        {{ loading ? 'Chargement...' : 'Charger le cours' }}
+      </button>
+    </div>
+
+    <!-- Mode PDF -->
+    <div *ngIf="inputMode === 'pdf'">
+      <div class="border-2 border-dashed border-gray-300 rounded-xl p-8 text-center"
+        (dragover)="$event.preventDefault()" (drop)="onDrop($event)">
+        <input type="file" accept=".pdf" (change)="onFileSelected($event)" #fileInput class="hidden">
+        <div *ngIf="!selectedFile">
+          <p class="text-gray-500 mb-4">Glissez votre PDF ici ou</p>
+          <button (click)="fileInput.click()"
+            class="px-6 py-2 bg-blue-100 text-blue-600 rounded-lg hover:bg-blue-200 font-medium">
+            Parcourir
+          </button>
+        </div>
+        <div *ngIf="selectedFile" class="text-gray-700">
+          <p class="font-medium">{{ selectedFile.name }}</p>
+          <p class="text-sm text-gray-500">{{ (selectedFile.size / 1024 / 1024).toFixed(2) }} MB</p>
+          <button (click)="selectedFile = null" class="text-red-500 text-sm mt-2 hover:underline">Supprimer</button>
+        </div>
+      </div>
+      <button (click)="uploadPdf()" [disabled]="loading || !selectedFile"
+        class="w-full mt-4 py-3 px-6 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white font-semibold rounded-xl">
+        {{ loading ? 'Chargement du PDF...' : 'Charger le PDF' }}
+      </button>
+    </div>
+  </div>
+</div>
+
+    
+    <!-- Chat Interface -->
+    <ng-container *ngIf="courseLoaded">
+      <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between">
+        <h1 class="text-lg font-semibold text-gray-800">Study With Me</h1>
+        <button (click)="newConversation()" class="text-sm text-red-500 hover:bg-red-50 px-3 py-1.5 rounded-lg">
+          Nouveau cours
+        </button>
+      </div>
+
+      <div #chatContainer class="flex-1 overflow-y-auto p-4 space-y-4">
+        <div *ngFor="let msg of messages" [class]="msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'">
+          <div [class]="msg.role === 'user'
+            ? 'max-w-[80%] bg-blue-600 text-white rounded-2xl rounded-br-md px-4 py-3'
+            : 'max-w-[80%] bg-white text-gray-800 rounded-2xl rounded-bl-md px-4 py-3 shadow-sm border border-gray-200'">
+            <div *ngIf="msg.html" [innerHTML]="msg.html" class="prose prose-sm max-w-none"></div>
+            <span *ngIf="!msg.html">{{ msg.content }}</span>
+          </div>
+        </div>
+        <div *ngIf="loading" class="flex justify-start">
+          <div class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-gray-200">
+            <span class="text-sm text-gray-500">En train de r&eacute;fl&eacute;chir...</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border-t border-gray-200 p-4">
+        <div class="max-w-3xl mx-auto flex items-end gap-2">
+          <textarea [(ngModel)]="userInput" (keypress)="onKeyPress($event)" rows="1"
+            placeholder="Posez une question sur votre cours..."
+            class="flex-1 p-3 border border-gray-300 rounded-xl bg-gray-50 text-gray-800 focus:ring-2 focus:ring-blue-500 resize-none">
+          </textarea>
+          <button (click)="sendMessage()" [disabled]="loading || !userInput.trim()"
+            class="p-3 bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white rounded-xl">
+            Envoyer
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>

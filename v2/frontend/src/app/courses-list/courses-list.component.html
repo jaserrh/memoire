@@ -1,0 +1,62 @@
+<div class="p-6 max-w-7xl mx-auto">
+  <h2 class="text-2xl font-bold mb-6">Mes Cours Générés</h2>
+
+  <div *ngIf="isLoading" class="text-center py-8 text-gray-500">Chargement...</div>
+  <div *ngIf="errorMessage" class="text-red-500 text-center py-4">{{ errorMessage }}</div>
+
+  <div *ngIf="!isLoading && courses.length === 0" class="text-gray-500 text-center py-12">
+    Aucun cours généré pour le moment.
+  </div>
+
+  <!-- Course selector cards -->
+  <div *ngIf="!isLoading && courses.length > 0" class="flex gap-3 overflow-x-auto pb-4 mb-6">
+    <div *ngFor="let course of courses"
+         (click)="selectCourse(course)"
+         class="min-w-[220px] max-w-[220px] p-4 rounded-lg border cursor-pointer transition-all hover:shadow-md"
+         [ngClass]="{
+           'border-blue-500 ring-2 ring-blue-500 bg-blue-50 dark:bg-blue-900/20': selectedCourse?.id === course.id,
+           'border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800': selectedCourse?.id !== course.id
+         }">
+      <p class="font-semibold text-sm truncate">{{ course.text }}</p>
+      <p class="text-xs text-gray-500 mt-1">{{ course.created_at | date:'dd/MM/yyyy HH:mm' }}</p>
+      <p class="text-xs text-gray-400 mt-1">{{ course.plan.length }} sections</p>
+    </div>
+  </div>
+
+  <!-- Two-panel display -->
+  <div *ngIf="selectedCourse" class="flex gap-6" style="height: calc(100vh - 320px);">
+
+    <!-- Left: Plan tree -->
+    <div class="w-1/3 overflow-y-auto border rounded-lg p-5 bg-white dark:bg-gray-800 dark:border-gray-700">
+      <h3 class="text-lg font-semibold mb-4 pb-2 border-b dark:border-gray-700">Plan du cours</h3>
+
+      <ng-container *ngTemplateOutlet="planTree; context: { sections: selectedCourse!.plan, level: 0 }"></ng-container>
+
+      <ng-template #planTree let-sections="sections" let-level="level">
+        <div *ngFor="let section of sections" [style.padding-left.px]="level * 16" class="mb-3">
+          <div class="flex items-start gap-2">
+            <span *ngIf="section.level_label"
+                  class="text-sm font-bold text-blue-600 dark:text-blue-400 whitespace-nowrap">
+              {{ section.level_label }}
+            </span>
+            <span class="text-sm font-medium">{{ section.title }}</span>
+          </div>
+          <p *ngIf="section.description" class="text-xs text-gray-500 mt-0.5">
+            {{ section.description }}
+          </p>
+          <ng-container *ngIf="section.sections && section.sections.length > 0">
+            <ng-container *ngTemplateOutlet="planTree; context: { sections: section.sections, level: level + 1 }"></ng-container>
+          </ng-container>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Right: Course content -->
+    <div class="w-2/3 overflow-y-auto border rounded-lg p-5 bg-white dark:bg-gray-800 dark:border-gray-700">
+      <h3 class="text-lg font-semibold mb-4 pb-2 border-b dark:border-gray-700">Contenu du cours</h3>
+      <div [innerHTML]="renderedContent" class="prose dark:prose-invert max-w-none"></div>
+    </div>
+
+  </div>
+</div>
+

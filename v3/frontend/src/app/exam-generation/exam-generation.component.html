@@ -1,0 +1,175 @@
+<div class="page-container">
+  <!-- STEP 1 -->
+  <div class="card" *ngIf="currentStep === 1">
+    <div class="card-header">
+      <lucide-icon name="file-check" [size]="24"></lucide-icon>
+      <h2>Génération d'examen</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Prompt</label>
+      <textarea [(ngModel)]="prompt" placeholder="Décrivez le type d'examen souhaité..." rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Chapitre</label>
+      <textarea [(ngModel)]="chapitre" placeholder="Collez le contenu du chapitre ici..." rows="6"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Matière</label>
+        <input type="text" [(ngModel)]="matiere" placeholder="Ex: Intelligence Artificielle" />
+      </div>
+      <div class="form-group">
+        <label>Classe</label>
+        <input type="text" [(ngModel)]="classe" placeholder="Ex: MRSIM 1 A" />
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Durée</label>
+        <input type="text" [(ngModel)]="duree" placeholder="Ex: 1h30" />
+      </div>
+      <div class="form-group">
+        <label>Nombre d'exercices</label>
+        <input type="number" [(ngModel)]="nombre_exercices" min="1" />
+      </div>
+      <div class="form-group">
+        <label>Barème total</label>
+        <input type="number" [(ngModel)]="bareme" min="1" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Type d'épreuve</label>
+      <select [(ngModel)]="type_epreuve">
+        <option value="Examen Session Principale">Examen Session Principale</option>
+        <option value="Examen Session Rattrapage">Examen Session Rattrapage</option>
+        <option value="Devoir Surveillé">Devoir Surveillé</option>
+        <option value="Contrôle Continu">Contrôle Continu</option>
+      </select>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <label>
+        <input type="checkbox" [(ngModel)]="documents_autorises" />
+        <span>Documents autorisés</span>
+      </label>
+    </div>
+
+    <button class="btn-primary" (click)="genererExam()" [disabled]="isLoading || !prompt.trim() || !chapitre.trim()">
+      <lucide-icon name="zap" [size]="18" *ngIf="!isLoading"></lucide-icon>
+      <lucide-icon name="loader-2" [size]="18" *ngIf="isLoading" class="spin"></lucide-icon>
+      {{ isLoading ? 'Génération en cours...' : "Générer l'examen" }}
+    </button>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <!-- STEP 3 : Résultat éditable -->
+  <div class="card" *ngIf="currentStep === 3 && examResult">
+    <div class="card-header">
+      <lucide-icon name="edit-2" [size]="24"></lucide-icon>
+      <h2>Éditer l'examen</h2>
+    </div>
+
+    <div class="exam-meta-edit">
+      <div class="form-group">
+        <label>Institution</label>
+        <input type="text" [(ngModel)]="examResult.institution" />
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Type</label><input type="text" [(ngModel)]="examResult.type_epreuve" /></div>
+        <div class="form-group"><label>Enseignant(e)</label><input type="text" [(ngModel)]="examResult.enseignant" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Matière</label><input type="text" [(ngModel)]="examResult.matiere" /></div>
+        <div class="form-group"><label>Classe</label><input type="text" [(ngModel)]="examResult.classe" /></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Année</label><input type="text" [(ngModel)]="examResult.annee_universitaire" /></div>
+        <div class="form-group"><label>Semestre</label><input type="text" [(ngModel)]="examResult.semestre" /></div>
+        <div class="form-group"><label>Durée</label><input type="text" [(ngModel)]="examResult.duree" /></div>
+      </div>
+      <div class="form-group"><label>Documents</label><input type="text" [(ngModel)]="examResult.documents_autorises" /></div>
+    </div>
+
+    <hr class="separator" />
+
+    <div *ngFor="let exercice of examResult.exercices; let i = index" class="exercice-edit">
+      <div class="exercice-header">
+        <h3>Exercice {{ exercice.numero }}</h3>
+        <div class="exercice-actions">
+          <input type="number" [(ngModel)]="exercice.points_total" class="points-input" /> <span>pts</span>
+          <button class="btn-danger-sm" (click)="supprimerExercice(i)" *ngIf="examResult.exercices.length > 1">
+            <lucide-icon name="trash-2" [size]="14"></lucide-icon>
+          </button>
+        </div>
+      </div>
+      <input type="text" [(ngModel)]="exercice.titre" placeholder="Titre de l'exercice" class="titre-input" *ngIf="exercice.titre" />
+
+      <div *ngFor="let sq of exercice.sous_questions; let j = index" class="sous-question-edit">
+        <span class="sq-num">{{ sq.numero }})</span>
+        <textarea [(ngModel)]="sq.enonce" rows="2"></textarea>
+        <input type="number" [(ngModel)]="sq.points" class="points-input" />
+        <span>pts</span>
+        <button class="btn-danger-sm" (click)="supprimerSousQuestion(i, j)" *ngIf="exercice.sous_questions.length > 1">
+          <lucide-icon name="x" [size]="14"></lucide-icon>
+        </button>
+      </div>
+
+      <button class="btn-secondary-sm" (click)="ajouterSousQuestion(i)">
+        <lucide-icon name="plus" [size]="14"></lucide-icon> Ajouter une sous-question
+      </button>
+    </div>
+
+    <button class="btn-secondary" (click)="ajouterExercice()">
+      <lucide-icon name="plus" [size]="16"></lucide-icon> Ajouter un exercice
+    </button>
+
+    <button class="btn-primary" (click)="validerExam()" style="margin-top: 16px;">
+      <lucide-icon name="eye" [size]="18"></lucide-icon> Aperçu final
+    </button>
+  </div>
+
+  <!-- STEP 4 : Aperçu -->
+  <div class="card" *ngIf="currentStep === 4 && examResult">
+    <div class="card-header">
+      <lucide-icon name="file-check" [size]="24"></lucide-icon>
+      <h2>Aperçu final</h2>
+    </div>
+
+    <div class="exam-preview">
+      <h3 class="institution">{{ examResult.institution }}</h3>
+      <div class="meta-grid">
+        <p><strong>Type :</strong> {{ examResult.type_epreuve }}</p>
+        <p><strong>Enseignant(e) :</strong> {{ examResult.enseignant }}</p>
+        <p><strong>Matière :</strong> {{ examResult.matiere }}</p>
+        <p><strong>Année :</strong> {{ examResult.annee_universitaire }} — Semestre {{ examResult.semestre }}</p>
+        <p><strong>Classe :</strong> {{ examResult.classe }}</p>
+        <p><strong>Documents :</strong> {{ examResult.documents_autorises }}</p>
+        <p><strong>Durée :</strong> {{ examResult.duree }}</p>
+      </div>
+
+      <hr />
+
+      <div *ngFor="let exercice of examResult.exercices" class="exercice-preview">
+        <h4>Exercice {{ exercice.numero }} : {{ exercice.titre }} ({{ exercice.points_total }} pts)</h4>
+        <div *ngFor="let sq of exercice.sous_questions" class="sq-preview">
+          <p>{{ sq.numero }}) {{ sq.enonce }} <em>({{ sq.points }} pts)</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-secondary" (click)="retourStep3()">
+        <lucide-icon name="edit-2" [size]="16"></lucide-icon> Modifier
+      </button>
+      <button class="btn-primary" routerLink="/exams-list">
+        <lucide-icon name="list" [size]="16"></lucide-icon> Voir mes examens
+      </button>
+    </div>
+  </div>
+</div>

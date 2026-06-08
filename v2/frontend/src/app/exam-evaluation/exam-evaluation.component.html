@@ -1,0 +1,113 @@
+<div>
+
+  <!-- STEP 1 : Saisie -->
+  <div *ngIf="currentStep === 1">
+    <h2>Évaluation d'examen</h2>
+
+    <div>
+      <label>Examen corrigé de référence</label>
+      <textarea
+        [(ngModel)]="exam_reference"
+        placeholder="Collez ici l'examen corrigé avec les réponses et le barème..."
+        rows="10">
+      </textarea>
+    </div>
+
+    <div>
+      <label>Copie de l'étudiant</label>
+      <textarea
+        [(ngModel)]="copie_etudiant"
+        placeholder="Collez ici la copie de l'étudiant à corriger..."
+        rows="10">
+      </textarea>
+    </div>
+
+    <div>
+      <label>Matière</label>
+      <input type="text" [(ngModel)]="matiere" placeholder="Ex: Intelligence Artificielle" />
+    </div>
+
+    <div>
+      <label>Barème total</label>
+      <input type="number" [(ngModel)]="bareme" min="1" />
+    </div>
+
+    <button (click)="evaluerExam()" [disabled]="!exam_reference.trim() || !copie_etudiant.trim()">
+      Corriger la copie
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <p *ngIf="isLoading">Correction en cours...</p>
+
+  <!-- Erreur -->
+  <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+
+  <!-- STEP 2 : Résultat -->
+  <div *ngIf="currentStep === 2 && evaluationResult" class="evaluation-result">
+
+    <div class="result-header">
+      <h2>Résultat de la correction</h2>
+      <h3>{{ evaluationResult.nom_etudiant }} — {{ evaluationResult.matiere }}</h3>
+      <div class="note-finale">
+        <span class="note">{{ evaluationResult.note_finale }}</span>
+        <span class="bareme"> / {{ evaluationResult.bareme_total }}</span>
+      </div>
+    </div>
+
+    <hr />
+
+    <!-- Exercices -->
+    <div *ngFor="let ex of evaluationResult.exercices" class="exercice-correction">
+      <h4>
+        Exercice {{ ex.numero }}
+        <span *ngIf="ex.titre"> — {{ ex.titre }}</span>
+        ({{ ex.points_obtenus }} / {{ ex.points_max }} pts)
+      </h4>
+
+      <div *ngFor="let sq of ex.sous_questions" class="sous-question-correction">
+        <div class="sq-header">
+          <span [class]="sq.est_correct ? 'correct' : 'incorrect'">
+            {{ sq.est_correct ? '✓' : '✗' }}
+          </span>
+          <strong>Q{{ sq.numero }}</strong> : {{ sq.points_obtenus }} / {{ sq.points_max }} pts
+        </div>
+        <p><strong>Réponse étudiant :</strong> {{ sq.reponse_etudiant }}</p>
+        <p><strong>Réponse correcte :</strong> {{ sq.reponse_correcte }}</p>
+        <p><strong>Commentaire :</strong> {{ sq.commentaire }}</p>
+      </div>
+
+      <p class="commentaire-exercice">{{ ex.commentaire_exercice }}</p>
+    </div>
+
+    <hr />
+
+    <!-- Appréciation -->
+    <div class="appreciation">
+      <h4>Appréciation générale</h4>
+      <p>{{ evaluationResult.appreciation_generale }}</p>
+    </div>
+
+    <div *ngIf="evaluationResult.points_forts.length > 0" class="points-forts">
+      <h4>Points forts</h4>
+      <ul>
+        <li *ngFor="let pf of evaluationResult.points_forts">{{ pf }}</li>
+      </ul>
+    </div>
+
+    <div *ngIf="evaluationResult.points_a_ameliorer.length > 0" class="points-ameliorer">
+      <h4>À améliorer</h4>
+      <ul>
+        <li *ngFor="let pa of evaluationResult.points_a_ameliorer">{{ pa }}</li>
+      </ul>
+    </div>
+
+    <div class="actions">
+      <button (click)="nouvelleEvaluation()">Nouvelle évaluation</button>
+      <button routerLink="/exam-evaluations-list">Voir mes corrections</button>
+    </div>
+
+  </div>
+
+</div>
+

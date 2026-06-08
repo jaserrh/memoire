@@ -1,0 +1,13 @@
+/* Signup Component - Tailwind CSS */
+
+/* Custom styles for specific needs */
+.hidden {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .card {
+    margin: 1rem;
+  }
+}

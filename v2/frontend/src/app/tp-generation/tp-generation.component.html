@@ -1,0 +1,39 @@
+<div>
+
+  <!-- Textarea Prompt -->
+  <div>
+    <label>Prompt</label>
+    <textarea
+      [(ngModel)]="prompt"
+      placeholder="Écris ton prompt ici...">
+    </textarea>
+  </div>
+
+  <!-- Textarea Chapitre -->
+  <div>
+    <label>Chapitre</label>
+    <textarea
+      [(ngModel)]="chapitre"
+      placeholder="Écris le chapitre ici...">
+    </textarea>
+  </div>
+
+  <!-- Bouton Générer -->
+  <button (click)="genererTp()">
+    Générer TP
+  </button>
+
+  <!-- Loading -->
+  <p *ngIf="isLoading">Chargement...</p>
+
+  <!-- Erreur -->
+  <p *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <!-- Résultat -->
+  <div *ngIf="tpResult">
+    <label>Résultat :</label>
+    <p>{{ tpResult }}</p>
+  </div>
+
+</div>
+

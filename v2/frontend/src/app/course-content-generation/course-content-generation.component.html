@@ -1,0 +1,7 @@
+<div>
+  <h2>Étape 2 : Génération du Contenu</h2>
+  <div *ngIf="isLoading">Génération du cours en cours...</div>
+  <div *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div *ngIf="courseResult">{{ courseResult }}</div>
+</div>
+

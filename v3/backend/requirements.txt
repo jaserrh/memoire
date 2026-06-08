@@ -1,0 +1,17 @@
+django
+djangorestframework
+django-cors-headers
+django-filter
+pillow
+
+celery
+django-celery-results
+sqlalchemy
+langchain
+langchain-google-genai
+langchain-ollama
+langchain-chroma
+langgraph
+chromadb
+pydantic
+python-dotenv

@@ -1,0 +1,105 @@
+/* Profile Component - Card-Based Layout */
+
+.profile-container {
+  @apply p-6 max-w-6xl mx-auto min-h-screen;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Card styling for the two columns */
+.profile-container > div > div > .grid > div {
+  background: var(--bg-primary, #ffffff);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color, #e5e7eb);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 2px 4px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Header card styling */
+.profile-container > div > div:first-child {
+  background: var(--bg-primary, #ffffff);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+/* Section headers within cards */
+h2, h3 {
+  padding-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--border-color, #e5e7eb);
+}
+
+/* Form inputs styling enhancement */
+.form-input {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+  }
+}
+
+/* Avatar section card enhancement */
+.profile-container > div > div > .grid > div:last-child {
+  .text-center {
+    background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Button enhancements */
+.btn-primary, .btn-secondary {
+  transition: all 0.2s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+/* Hidden file input */
+.hidden {
+  display: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .profile-container {
+    @apply p-4;
+  }
+
+  .profile-container > div > div > .grid > div {
+    padding: 1rem;
+  }
+
+  .profile-container > div > div:first-child {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+/* Dark mode support */
+:host-context(.dark) {
+  .profile-container > div > div > .grid > div,
+  .profile-container > div > div:first-child {
+    background: var(--bg-primary, #1f2937);
+    border-color: var(--border-color, #374151);
+  }
+
+  .profile-container > div > div > .grid > div:last-child .text-center {
+    background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+  }
+}

@@ -1,0 +1,50 @@
+<div>
+  <h2>Étape 1 : Génération du Plan</h2>
+
+  <label>Sujet du cours</label>
+  <textarea [(ngModel)]="text"></textarea>
+
+  <label>Instructions pour le plan</label>
+  <textarea [(ngModel)]="plan"></textarea>
+
+  <button (click)="genererPlan()" [disabled]="isLoading">Générer le Plan</button>
+
+  <div *ngIf="isLoading">Génération du plan en cours...</div>
+  <div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <!-- Affichage du plan éditable -->
+  <div *ngIf="planSections.length > 0">
+    <h3>Plan généré (modifiable) :</h3>
+
+    <ng-container *ngTemplateOutlet="sectionTree; context: { sections: planSections, level: 0 }"></ng-container>
+
+    <ng-template #sectionTree let-sections="sections" let-level="level">
+      <div *ngFor="let section of sections; let i = index" [style.margin-left.px]="level * 30">
+        <div style="margin-bottom: 10px; padding: 8px; border-left: 2px solid #ccc;">
+          <strong>{{ section.level_label }} {{ section.title }}</strong>
+
+          <label>Label :</label>
+          <input [(ngModel)]="section.level_label" />
+
+          <label>Titre :</label>
+          <input [(ngModel)]="section.title" />
+
+          <label>Description :</label>
+          <textarea [(ngModel)]="section.description"></textarea>
+
+          <button (click)="supprimerSection(sections, i)">Supprimer</button>
+          <button (click)="ajouterSection(sections, i)">Ajouter section après</button>
+          <button (click)="ajouterSousSection(section)">Ajouter sous-section</button>
+
+          <!-- Sous-sections récursives -->
+          <ng-container *ngIf="section.sections && section.sections.length > 0">
+            <ng-container *ngTemplateOutlet="sectionTree; context: { sections: section.sections, level: level + 1 }"></ng-container>
+          </ng-container>
+        </div>
+      </div>
+    </ng-template>
+
+    <button (click)="ajouterSectionRacine()">Ajouter une section</button>
+    <button (click)="validerPlan()">Valider le plan et générer le cours</button>
+  </div>
+</div>

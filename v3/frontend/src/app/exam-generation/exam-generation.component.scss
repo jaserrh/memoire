@@ -1,0 +1,126 @@
+.page-container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.card {
+  background: var(--bg-secondary, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  color: var(--text-primary, #111827);
+  h2 { margin: 0; font-size: 20px; font-weight: 600; }
+}
+
+.form-group {
+  margin-bottom: 16px; flex: 1;
+  label { display: block; font-size: 14px; font-weight: 500; color: var(--text-primary, #374151); margin-bottom: 6px; }
+  textarea, input, select {
+    width: 100%; padding: 12px; border: 1px solid var(--border-color, #d1d5db);
+    border-radius: 8px; font-size: 14px; font-family: inherit; resize: vertical;
+    background: var(--bg-primary, #f9fafb); color: var(--text-primary, #111827); box-sizing: border-box;
+    &:focus { outline: none; border-color: #6366f1; box-shadow: 0 0 0 3px rgba(99,102,241,0.1); }
+    &::placeholder { color: var(--text-secondary, #9ca3af); }
+  }
+}
+
+.form-row { display: flex; gap: 16px; }
+
+.checkbox-group label {
+  display: flex; align-items: center; gap: 8px; cursor: pointer;
+  input[type="checkbox"] { width: 18px; height: 18px; accent-color: #6366f1; }
+  span { font-size: 14px; }
+}
+
+.btn-primary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; padding: 12px 20px; background: #6366f1; color: white;
+  border: none; border-radius: 8px; font-size: 15px; font-weight: 500; cursor: pointer;
+  &:hover:not(:disabled) { background: #4f46e5; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+
+.btn-secondary {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px; background: var(--bg-primary, #f3f4f6); color: var(--text-primary, #374151);
+  border: 1px solid var(--border-color, #d1d5db); border-radius: 8px; font-size: 14px; cursor: pointer;
+  &:hover { background: var(--bg-hover, #e5e7eb); }
+}
+
+.btn-secondary-sm {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; background: transparent; color: #6366f1;
+  border: 1px dashed #6366f1; border-radius: 6px; font-size: 13px; cursor: pointer;
+  margin-top: 8px;
+  &:hover { background: rgba(99,102,241,0.05); }
+}
+
+.btn-danger-sm {
+  background: none; border: none; color: #ef4444; cursor: pointer; padding: 4px;
+  border-radius: 4px; display: flex;
+  &:hover { background: rgba(239,68,68,0.1); }
+}
+
+.error {
+  margin-top: 12px; padding: 10px 14px; background: #fef2f2;
+  color: #dc2626; border: 1px solid #fecaca; border-radius: 8px; font-size: 14px;
+}
+
+.separator { border: none; border-top: 1px solid var(--border-color, #e5e7eb); margin: 20px 0; }
+
+// Exercice edit
+.exercice-edit {
+  margin-bottom: 20px; padding: 16px; background: var(--bg-primary, #f9fafb);
+  border-radius: 8px; border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.exercice-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+  h3 { margin: 0; font-size: 16px; font-weight: 600; color: var(--text-primary, #111827); }
+}
+
+.exercice-actions {
+  display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary, #6b7280);
+}
+
+.points-input { width: 60px; padding: 6px 8px; text-align: center; }
+.titre-input { margin-bottom: 12px; }
+
+.sous-question-edit {
+  display: flex; align-items: flex-start; gap: 8px; margin-bottom: 8px;
+  .sq-num { font-weight: 600; color: var(--text-primary, #374151); padding-top: 10px; min-width: 24px; }
+  textarea { flex: 1; padding: 8px; min-height: 40px; }
+}
+
+// Preview
+.exam-preview {
+  .institution { text-align: center; font-size: 18px; margin-bottom: 16px; }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px;
+    p { margin: 4px 0; font-size: 14px; color: var(--text-primary, #374151); }
+  }
+  hr { margin: 16px 0; }
+}
+
+.exercice-preview {
+  margin-bottom: 16px;
+  h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .sq-preview { margin-left: 20px;
+    p { font-size: 14px; line-height: 1.6; margin: 4px 0;
+      em { color: var(--text-secondary, #6b7280); }
+    }
+  }
+}
+
+.actions-row { display: flex; gap: 12px; margin-top: 20px; }
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

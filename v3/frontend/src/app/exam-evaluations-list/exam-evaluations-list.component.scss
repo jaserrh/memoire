@@ -1,0 +1,114 @@
+.page-container {
+  max-width: 900px;
+  margin: 32px auto;
+  padding: 0 20px;
+}
+
+.card {
+  background: var(--bg-secondary, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+.card-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 20px;
+  color: var(--text-primary, #111827);
+  h2 { margin: 0; font-size: 20px; font-weight: 600; }
+}
+
+.loading-state {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 32px; color: var(--text-secondary, #9ca3af);
+}
+
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 40px 20px; color: var(--text-secondary, #9ca3af);
+  p { margin: 12px 0 16px; font-size: 15px; }
+}
+
+.error {
+  padding: 10px 14px; background: #fef2f2;
+  color: #dc2626; border: 1px solid #fecaca; border-radius: 8px; font-size: 14px;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 20px; background: #6366f1; color: white;
+  border: none; border-radius: 8px; font-size: 14px; cursor: pointer;
+  &:hover { background: #4f46e5; }
+}
+
+// Evaluation cards
+.evaluation-card {
+  padding: 20px;
+  margin-bottom: 16px;
+  background: var(--bg-primary, #f9fafb);
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 10px;
+}
+
+.eval-header {
+  margin-bottom: 12px;
+}
+
+.eval-info {
+  display: flex; align-items: center; gap: 12px;
+  .eval-date { font-size: 13px; color: var(--text-secondary, #9ca3af); }
+  .eval-matiere { font-size: 14px; font-weight: 500; color: var(--text-primary, #374151);
+    background: rgba(99,102,241,0.1); padding: 2px 10px; border-radius: 20px;
+  }
+}
+
+.eval-summary {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+  .student-name { font-size: 16px; font-weight: 600; color: var(--text-primary, #111827); }
+}
+
+.note-badge {
+  background: #6366f1; color: white; padding: 6px 14px; border-radius: 8px;
+  .note { font-size: 20px; font-weight: 700; }
+  .bareme { font-size: 14px; opacity: 0.8; }
+}
+
+.appreciation {
+  font-size: 13px; color: var(--text-secondary, #6b7280); font-style: italic;
+  margin-bottom: 12px;
+}
+
+.exercice-item {
+  margin-bottom: 10px; padding: 10px 12px;
+  background: var(--bg-secondary, #fff); border-radius: 6px;
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.ex-row {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;
+  font-size: 14px;
+  .ex-score { font-weight: 600; color: #6366f1; }
+}
+
+.sq-row {
+  display: flex; align-items: center; gap: 8px; font-size: 13px;
+  padding: 3px 0; margin-left: 12px;
+  .sq-comment { color: var(--text-secondary, #9ca3af); font-style: italic; margin-left: auto; }
+}
+
+.sq-icon {
+  width: 18px; height: 18px; border-radius: 50%; display: inline-flex;
+  align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+  &.correct { background: #d1fae5; color: #059669; }
+  &.incorrect { background: #fee2e2; color: #dc2626; }
+}
+
+.feedback {
+  margin-top: 10px; font-size: 13px;
+  ul { margin: 4px 0 0; padding-left: 20px; li { line-height: 1.6; } }
+  &.positive strong { color: #059669; }
+  &.negative strong { color: #dc2626; }
+}
+
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }

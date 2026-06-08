@@ -1,0 +1,88 @@
+<div class="page-container">
+  <div class="card">
+    <div class="card-header">
+      <lucide-icon name="git-branch" [size]="24"></lucide-icon>
+      <h2>Étape 1 : Génération du Plan</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Sujet du cours</label>
+      <textarea [(ngModel)]="text" placeholder="Ex: Les algorithmes génétiques..." rows="4"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Instructions pour le plan</label>
+      <textarea [(ngModel)]="plan" placeholder="Ex: 4 chapitres, niveau master, avec exercices..." rows="4"></textarea>
+    </div>
+
+    <button class="btn-primary" (click)="genererPlan()" [disabled]="isLoading">
+      <lucide-icon name="zap" [size]="18" *ngIf="!isLoading"></lucide-icon>
+      <lucide-icon name="loader-2" [size]="18" *ngIf="isLoading" class="spin"></lucide-icon>
+      {{ isLoading ? 'Génération du plan...' : 'Générer le Plan' }}
+    </button>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <!-- Plan éditable -->
+  <div class="card" *ngIf="planSections.length > 0">
+    <div class="card-header">
+      <lucide-icon name="edit-2" [size]="24"></lucide-icon>
+      <h2>Plan généré (modifiable)</h2>
+    </div>
+
+    <ng-container *ngTemplateOutlet="sectionTree; context: { sections: planSections, level: 0 }"></ng-container>
+
+    <ng-template #sectionTree let-sections="sections" let-level="level">
+      <div *ngFor="let section of sections; let i = index" class="section-block" [style.margin-left.px]="level * 24">
+        <div class="section-header">
+          <lucide-icon name="chevron-right" [size]="16"></lucide-icon>
+          <strong>{{ section.level_label }} {{ section.title }}</strong>
+        </div>
+
+        <div class="section-fields">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Label</label>
+              <input [(ngModel)]="section.level_label" placeholder="Ex: Chapitre 1" />
+            </div>
+            <div class="form-group">
+              <label>Titre</label>
+              <input [(ngModel)]="section.title" placeholder="Titre de la section" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Description</label>
+            <textarea [(ngModel)]="section.description" rows="2" placeholder="Description..."></textarea>
+          </div>
+
+          <div class="section-actions">
+            <button class="btn-danger-sm" (click)="supprimerSection(sections, i)">
+              <lucide-icon name="trash-2" [size]="14"></lucide-icon> Supprimer
+            </button>
+            <button class="btn-secondary-sm" (click)="ajouterSection(sections, i)">
+              <lucide-icon name="plus" [size]="14"></lucide-icon> Section après
+            </button>
+            <button class="btn-secondary-sm" (click)="ajouterSousSection(section)">
+              <lucide-icon name="layers" [size]="14"></lucide-icon> Sous-section
+            </button>
+          </div>
+        </div>
+
+        <ng-container *ngIf="section.sections && section.sections.length > 0">
+          <ng-container *ngTemplateOutlet="sectionTree; context: { sections: section.sections, level: level + 1 }"></ng-container>
+        </ng-container>
+      </div>
+    </ng-template>
+
+    <div class="plan-footer">
+      <button class="btn-secondary" (click)="ajouterSectionRacine()">
+        <lucide-icon name="plus" [size]="16"></lucide-icon> Ajouter une section
+      </button>
+      <button class="btn-primary" (click)="validerPlan()" style="width: auto;">
+        <lucide-icon name="play" [size]="16"></lucide-icon> Valider et générer le cours
+      </button>
+    </div>
+  </div>
+</div>

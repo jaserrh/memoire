@@ -1,0 +1,17 @@
+django
+djangorestframework
+django-cors-headers
+django-filter
+pillow
+ollama
+langchain-core
+langchain-ollama
+langchain-chroma
+celery
+django-celery-results
+sqlalchemy
+xhtml2pdf
+python-docx
+docx2pdf
+pypandoc
+numpy-financial

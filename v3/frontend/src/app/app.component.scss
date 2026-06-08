@@ -1,0 +1,12 @@
+/* Angular Material App Layout */
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  min-height: 0;
+}

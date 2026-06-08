@@ -1,0 +1,7 @@
+.venv/
+.idea/
+.angular/
+node_modules/
+__pycache__/
+*.log
+.env

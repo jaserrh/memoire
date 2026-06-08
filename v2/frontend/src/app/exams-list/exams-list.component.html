@@ -1,0 +1,18 @@
+<div *ngIf="isLoading">Chargement...</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+<div *ngFor="let exam of exams" class="exam-card">
+  <h3>{{ exam.created_at | date:'dd/MM/yyyy HH:mm' }}</h3>
+  <p><strong>Matière:</strong> {{ exam.matiere }}</p>
+  <p><strong>Classe:</strong> {{ exam.classe }}</p>
+  <p><strong>Type:</strong> {{ exam.type_epreuve }}</p>
+  <p><strong>Durée:</strong> {{ exam.duree }}</p>
+
+  <div *ngIf="parseExam(exam.generated_exam) as parsed">
+    <div *ngFor="let exercice of parsed.exercices" style="margin-left: 1rem;">
+      <h4>Exercice {{ exercice.numero }} : {{ exercice.titre }} ({{ exercice.points_total }} pts)</h4>
+      <div *ngFor="let sq of exercice.sous_questions" style="margin-left: 2rem;">
+        <p>{{ sq.numero }}) {{ sq.enonce }} <em>({{ sq.points }} pts)</em></p>
+      </div>
+    </div>
+  </div>
+</div>

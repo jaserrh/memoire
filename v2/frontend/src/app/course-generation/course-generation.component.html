@@ -1,0 +1,15 @@
+<div>
+  <h2>Génération de Cours</h2>
+
+  <label>Sujet du cours</label>
+  <textarea [(ngModel)]="text" placeholder="Ex: Les Large Language Models..."></textarea>
+
+  <label>Plan / Instructions</label>
+  <textarea [(ngModel)]="plan" placeholder="Ex: Introduction, 3 chapitres, conclusion..."></textarea>
+
+  <button (click)="genererCourse()" [disabled]="isLoading">Générer Cours</button>
+
+  <div *ngIf="isLoading">Chargement... (la génération multi-step peut prendre du temps)</div>
+  <div *ngIf="errorMessage">{{ errorMessage }}</div>
+  <div *ngIf="courseResult">{{ courseResult }}</div>
+</div>

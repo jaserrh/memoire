@@ -1,0 +1,41 @@
+<div *ngIf="isLoading">Chargement...</div>
+<div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+<h2>Mes corrections d'examens</h2>
+
+<div *ngFor="let evaluation of evaluations" class="evaluation-card">
+  <h3>{{ evaluation.created_at | date:'dd/MM/yyyy HH:mm' }}</h3>
+  <p><strong>Matière:</strong> {{ evaluation.matiere }}</p>
+  <p><strong>Barème:</strong> {{ evaluation.bareme }}</p>
+
+  <div *ngIf="parseEvaluation(evaluation.generated_evaluation) as parsed">
+    <div class="result-header">
+      <p><strong>Étudiant:</strong> {{ parsed.nom_etudiant }}</p>
+      <p><strong>Note:</strong> {{ parsed.note_finale }} / {{ parsed.bareme_total }}</p>
+      <p><strong>Appréciation:</strong> {{ parsed.appreciation_generale }}</p>
+    </div>
+
+    <div *ngFor="let ex of parsed.exercices" style="margin-left: 1rem;">
+      <h4>Exercice {{ ex.numero }}
+        <span *ngIf="ex.titre"> — {{ ex.titre }}</span>
+        ({{ ex.points_obtenus }}/{{ ex.points_max }} pts)
+      </h4>
+      <div *ngFor="let sq of ex.sous_questions" style="margin-left: 2rem;">
+        <p>
+          <span [style.color]="sq.est_correct ? 'green' : 'red'">{{ sq.est_correct ? '✓' : '✗' }}</span>
+          Q{{ sq.numero }}: {{ sq.points_obtenus }}/{{ sq.points_max }} pts — {{ sq.commentaire }}
+        </p>
+      </div>
+    </div>
+
+    <div *ngIf="parsed.points_forts?.length > 0" style="margin-top: 0.5rem;">
+      <strong>Points forts:</strong>
+      <ul><li *ngFor="let pf of parsed.points_forts">{{ pf }}</li></ul>
+    </div>
+    <div *ngIf="parsed.points_a_ameliorer?.length > 0">
+      <strong>À améliorer:</strong>
+      <ul><li *ngFor="let pa of parsed.points_a_ameliorer">{{ pa }}</li></ul>
+    </div>
+  </div>
+</div>
+

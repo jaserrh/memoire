@@ -1,0 +1,12 @@
+python manage.py makemigrations
+python manage.py makemigrations app
+python manage.py migrate
+
+$env:DJANGO_SUPERUSER_USERNAME="admin"; `
+$env:DJANGO_SUPERUSER_PASSWORD="admin"; `
+$env:DJANGO_SUPERUSER_EMAIL="admin@example.com"; `
+python manage.py createsuperuser --noinput
+
+python manage.py runserver
+
+

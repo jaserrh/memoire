@@ -1,0 +1,135 @@
+<div class="chat-container">
+  <!-- Sidebar -->
+  <div class="sidebar" [class.hidden]="!showSidebar">
+    <div class="sidebar-header">
+      <h3>Conversations</h3>
+      <button class="icon-btn" (click)="toggleSidebar()">
+        <lucide-icon name="chevron-left" [size]="20"></lucide-icon>
+      </button>
+    </div>
+
+        <!-- New Conversation -->
+    <div class="new-conversation">
+      <label class="file-upload" [class.has-file]="selectedFile">
+        <input type="file" accept=".pdf" (change)="onFileSelected($event)" hidden>
+        <lucide-icon [name]="selectedFile ? 'file-check' : 'upload'" [size]="18"></lucide-icon>
+        <span>{{ selectedFile ? selectedFile.name : 'Choisir un PDF' }}</span>
+      </label>
+      <button
+        class="btn-primary"
+        (click)="createConversation()"
+        [disabled]="isCreating || !selectedFile"
+      >
+        <lucide-icon name="plus" [size]="16" *ngIf="!isCreating"></lucide-icon>
+        <lucide-icon name="loader-2" [size]="16" *ngIf="isCreating" class="spin"></lucide-icon>
+        {{ isCreating ? 'Indexation...' : 'Nouvelle conversation' }}
+      </button>
+    </div>
+
+
+    <!-- Conversation List -->
+    <div class="conversation-list">
+      <div
+        *ngFor="let conv of conversations"
+        class="conversation-item"
+        [class.active]="conv.id === currentConversation"
+        (click)="selectConversation(conv.id)"
+      >
+        <div class="conv-info">
+          <lucide-icon name="messages-square" [size]="16"></lucide-icon>
+          <span class="conv-preview">{{ conv.pdf_filename || 'Sans titre' }}</span>
+
+        </div>
+        <div class="conv-meta">
+          <span class="msg-count">{{ conv.message_count }} msgs</span>
+          <button class="delete-btn" (click)="deleteConversation(conv.id, $event)">
+            <lucide-icon name="trash-2" [size]="14"></lucide-icon>
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="conversations.length === 0" class="empty-state">
+        <lucide-icon name="messages-square" [size]="32"></lucide-icon>
+        <p>Aucune conversation</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Chat Area -->
+  <div class="chat-main">
+    <!-- Header -->
+    <div class="chat-header">
+      <button class="icon-btn" (click)="toggleSidebar()" *ngIf="!showSidebar">
+        <lucide-icon name="menu" [size]="20"></lucide-icon>
+      </button>
+      <h3>
+        <lucide-icon name="bot" [size]="22"></lucide-icon>
+        Study With Me
+      </h3>
+    </div>
+
+    <!-- No conversation selected -->
+    <div *ngIf="!currentConversation" class="no-conversation">
+      <lucide-icon name="brain" [size]="48"></lucide-icon>
+      <h2>Study With Me</h2>
+      <p>Uploadez un cours pour commencer a etudier avec l'IA</p>
+      <div class="features">
+        <div class="feature">
+          <lucide-icon name="scroll-text" [size]="20"></lucide-icon>
+          <span>Resumes</span>
+        </div>
+        <div class="feature">
+          <lucide-icon name="lightbulb" [size]="20"></lucide-icon>
+          <span>Explications</span>
+        </div>
+        <div class="feature">
+          <lucide-icon name="clipboard-list" [size]="20"></lucide-icon>
+          <span>Exercices</span>
+        </div>
+        <div class="feature">
+          <lucide-icon name="file-check" [size]="20"></lucide-icon>
+          <span>Examens</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Messages -->
+    <div *ngIf="currentConversation" class="messages-area" #messagesContainer>
+      <div *ngIf="isLoading" class="loading-messages">
+        <lucide-icon name="loader-2" [size]="24" class="spin"></lucide-icon>
+        <span>Chargement des messages...</span>
+      </div>
+
+      <div *ngFor="let msg of messages" class="message" [class.user]="msg.role === 'user'" [class.bot]="msg.role === 'bot'">
+        <div class="message-avatar">
+          <lucide-icon [name]="msg.role === 'user' ? 'user' : 'bot'" [size]="18"></lucide-icon>
+        </div>
+        <div class="message-content">
+          <div class="message-role">{{ msg.role === 'user' ? 'Vous' : 'Assistant' }}</div>
+          <div class="message-text">{{ msg.content }}<span *ngIf="msg.role === 'bot' && isStreaming && msg === messages[messages.length - 1]" class="cursor">|</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Input Area -->
+    <div *ngIf="currentConversation" class="input-area">
+      <div class="input-wrapper">
+        <textarea
+          #messageInput
+          [(ngModel)]="userInput"
+          (keydown)="onKeydown($event)"
+          placeholder="Posez une question sur votre cours..."
+          rows="1"
+          [disabled]="isStreaming"
+        ></textarea>
+        <button
+          class="send-btn"
+          (click)="sendMessage()"
+          [disabled]="!userInput.trim() || isStreaming"
+        >
+          <lucide-icon [name]="isStreaming ? 'loader-2' : 'send'" [size]="18" [class.spin]="isStreaming"></lucide-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

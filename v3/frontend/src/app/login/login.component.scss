@@ -1,0 +1,158 @@
+/* Login Component Styles */
+
+.login-container {
+  @apply min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8;
+  background-color: var(--bg-secondary);
+  transition: background-color 0.3s ease;
+}
+
+.login-card {
+  @apply max-w-md w-full space-y-8;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-lg);
+  @apply rounded-lg p-8;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Header Section */
+.login-header {
+  @apply text-center;
+}
+
+.brand-container {
+  @apply flex items-center justify-center space-x-2 mb-4;
+}
+
+.brand-icon {
+  @apply w-8 h-8;
+  color: var(--text-tertiary);
+}
+
+.brand-name {
+  @apply text-2xl font-bold;
+  color: var(--text-primary);
+}
+
+.welcome-container {
+  @apply flex items-center justify-center space-x-2 mb-2;
+}
+
+.welcome-icon {
+  @apply w-6 h-6;
+  color: var(--text-tertiary);
+}
+
+.welcome-title {
+  @apply text-3xl font-extrabold;
+  color: var(--text-primary);
+}
+
+.welcome-subtitle {
+  @apply text-sm;
+  color: var(--text-secondary);
+}
+
+/* Form Section */
+.login-form {
+  @apply mt-8 space-y-6;
+}
+
+.form-fields {
+  @apply space-y-4;
+}
+
+.form-field {
+  @apply space-y-1;
+}
+
+.form-label {
+  @apply block text-sm font-medium;
+  color: var(--text-secondary);
+}
+
+.input-wrapper {
+  @apply relative;
+}
+
+.form-input {
+  @apply w-full px-3 py-2 rounded-lg focus:outline-none focus:ring-2 transition-all duration-200;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--text-primary);
+
+  &.with-icon {
+    @apply pl-10;
+  }
+
+  &.error {
+    border-color: var(--error);
+  }
+
+  &:focus {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 2px rgba(31, 41, 55, 0.1);
+  }
+}
+
+.input-icon-container {
+  @apply absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none;
+}
+
+.input-icon {
+  @apply w-5 h-5;
+  color: var(--text-tertiary);
+}
+
+.error-message {
+  @apply mt-1 text-sm;
+  color: var(--error);
+}
+
+/* Submit Button */
+.submit-button {
+  @apply w-full font-medium py-2 px-4 rounded-lg transition-all duration-200 flex items-center justify-center space-x-2;
+  background-color: var(--accent-primary);
+  color: var(--bg-primary);
+
+  &:hover {
+    background-color: var(--accent-hover);
+  }
+
+  &:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+}
+
+.submit-icon {
+  @apply w-5 h-5;
+}
+
+.spinner {
+  @apply w-5 h-5 border-2 border-t-transparent rounded-full animate-spin;
+  border-color: var(--bg-primary);
+  border-top-color: transparent;
+}
+
+/* Sign Up Link */
+.signup-link-container {
+  @apply mt-6 text-center;
+}
+
+.signup-text {
+  @apply text-sm;
+  color: var(--text-secondary);
+}
+
+.signup-link {
+  @apply inline-flex items-center space-x-2 font-medium transition-colors duration-200;
+  color: var(--accent-primary);
+
+  &:hover {
+    color: var(--accent-hover);
+  }
+}
+
+.signup-link-icon {
+  @apply w-4 h-4;
+}

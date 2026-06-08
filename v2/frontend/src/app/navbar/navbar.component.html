@@ -1,0 +1,111 @@
+<!-- navbar.component.html -->
+<nav class="navbar-container">
+  <div class="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
+    <div class="flex justify-between items-center h-14 sm:h-16">
+
+      <!-- Left Section: Sidebar Toggle + Brand -->
+      <div class="flex items-center gap-2 sm:gap-3 animate-fade-in">
+        <!-- Sidebar Toggle (only visible on chat route) -->
+
+        <!-- Brand -->
+        <a routerLink="/" class="flex items-center space-x-1.5 sm:space-x-2 theme-text-primary hover:theme-text-secondary transition-all duration-200 hover:scale-105">
+          <lucide-icon name="search" class="w-5 h-5 sm:w-6 sm:h-6 animate-pulse-subtle"></lucide-icon>
+          <span class="text-base sm:text-xl font-bold">Projet Jasser</span>
+        </a>
+      </div>
+
+      <!-- Auth Actions -->
+      <div class="flex items-center space-x-1 sm:space-x-3">
+        <!-- Theme Toggle -->
+        <button (click)="toggleTheme()"
+                title="{{ isDarkMode ? 'Switch to light mode' : 'Switch to dark mode' }}"
+                class="p-1.5 sm:p-2 rounded-lg theme-button-secondary">
+          <lucide-icon name="sun" class="w-4 h-4 sm:w-5 sm:h-5" *ngIf="isDarkMode"></lucide-icon>
+          <lucide-icon name="moon" class="w-4 h-4 sm:w-5 sm:h-5" *ngIf="!isDarkMode"></lucide-icon>
+        </button>
+
+        <!-- When user is NOT logged in -->
+        <div *ngIf="!isLoggedIn" class="flex items-center space-x-1 sm:space-x-2">
+          <a routerLink="/login"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="log-in" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Sign In</span>
+          </a>
+          <a routerLink="/signup"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-4 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-button-primary">
+            <lucide-icon name="user-plus" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Get Started</span>
+          </a>
+        </div>
+
+        <!-- When user IS logged in -->
+        <div *ngIf="isLoggedIn" class="flex items-center space-x-1 sm:space-x-2">
+          <a routerLink="/profile"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="user" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">My Account</span>
+          </a>
+          <a routerLink="/test123"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="user" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">acess test</span>
+          </a>
+          <a routerLink="/plan-generation"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="layout-list" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Générer Plan</span>
+          </a>
+
+          <a routerLink="/course-generation"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="scroll-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Générer Cours</span>
+          </a>
+          <a routerLink="/exam-generation"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="clipboard-list" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Générer Examen</span>
+          </a>
+                    <a routerLink="/exam-evaluation"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="file-check" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Corriger Examen</span>
+          </a>
+                    <a routerLink="/exam-evaluations-list"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="list" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Mes Corrections</span>
+          </a>
+
+
+          <a routerLink="/td-generation"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="file-text" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Générer TD</span>
+          </a>
+          <a routerLink="/tp-generation"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="file-code" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Générer TP</span>
+          </a>
+          <a routerLink="/tds-list"
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="list" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Mes TDs</span>
+          </a>
+          <a routerLink="/tps-list"cd
+             class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-link">
+            <lucide-icon name="list" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Mes TPs</span>
+          </a>
+          
+          <button (click)="logout()"
+                  class="flex items-center space-x-1 px-2 py-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium theme-text-secondary hover:text-red-500 theme-button-secondary transition-colors">
+            <lucide-icon name="log-out" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+            <span class="hidden sm:inline">Sign Out</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>

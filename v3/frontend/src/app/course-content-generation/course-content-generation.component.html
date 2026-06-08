@@ -1,0 +1,42 @@
+<div class="page-container">
+  <div class="card">
+    <div class="card-header">
+      <lucide-icon name="library-big" [size]="24"></lucide-icon>
+      <h2>Étape 2 : Génération du Contenu</h2>
+    </div>
+
+    <div *ngIf="isLoading" class="loading-state">
+      <lucide-icon name="loader-2" [size]="32" class="spin"></lucide-icon>
+      <p>Génération du cours en cours...</p>
+      <span class="loading-hint">La génération multi-step peut prendre du temps</span>
+    </div>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div *ngIf="!isLoading && !courseResult && !errorMessage" class="empty-state">
+      <lucide-icon name="alert-circle" [size]="32"></lucide-icon>
+      <p>Aucun plan reçu. Retournez a la génération du plan.</p>
+      <button class="btn-secondary" routerLink="/plan-generation">
+        <lucide-icon name="arrow-left" [size]="16"></lucide-icon> Retour au plan
+      </button>
+    </div>
+  </div>
+
+  <div class="card result-card" *ngIf="courseResult">
+    <div class="card-header">
+      <lucide-icon name="check-circle" [size]="24"></lucide-icon>
+      <h2>Cours généré</h2>
+    </div>
+    <div class="result-content">
+      <pre>{{ courseResult }}</pre>
+    </div>
+    <div class="actions-row">
+      <button class="btn-secondary" routerLink="/plan-generation">
+        <lucide-icon name="arrow-left" [size]="16"></lucide-icon> Nouveau plan
+      </button>
+      <button class="btn-primary" routerLink="/courses-list" style="width: auto;">
+        <lucide-icon name="list" [size]="16"></lucide-icon> Voir mes cours
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,183 @@
+<div class="min-h-screen bg-gray-50 flex items-center justify-center p-2 sm:p-4">
+  <div class="bg-white rounded-lg border border-gray-200 shadow-sm w-full max-w-lg">
+    <div class="px-3 sm:px-6 py-3 sm:py-4 border-b border-gray-200 text-center">
+      <div class="flex items-center justify-center space-x-2 sm:space-x-3 mb-3 sm:mb-4">
+        <lucide-icon name="home" class="w-6 h-6 sm:w-8 sm:h-8 text-gray-600"></lucide-icon>
+        <span class="text-lg sm:text-2xl font-bold text-gray-900">Job Portal</span>
+      </div>
+      <div class="flex items-center justify-center space-x-1.5 sm:space-x-2 mb-1.5 sm:mb-2">
+        <lucide-icon name="user-plus" class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600"></lucide-icon>
+        <h1 class="text-base sm:text-xl font-semibold text-gray-900">Join Job Portal</h1>
+      </div>
+      <p class="text-xs sm:text-sm text-gray-600">Create your account to access professional Job Portal assistance</p>
+    </div>
+
+    <div class="px-3 sm:px-6 py-3 sm:py-4 max-h-[70vh] overflow-y-auto">
+      <form [formGroup]="signupForm" (ngSubmit)="signup()" class="space-y-4 sm:space-y-6">
+
+        <!-- Name Fields -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
+          <div class="form-group">
+            <label class="form-label">First Name *</label>
+            <div class="relative">
+              <input
+                formControlName="first_name"
+                placeholder="First name"
+                autocomplete="given-name"
+                class="form-input pr-10">
+              <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+                <lucide-icon name="user" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+              </div>
+            </div>
+            <div *ngIf="signupForm.get('first_name')?.invalid && signupForm.get('first_name')?.touched" class="form-error text-xs sm:text-sm">
+              {{ getErrorMessage('first_name') }}
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Last Name *</label>
+            <div class="relative">
+              <input
+                formControlName="last_name"
+                placeholder="Last name"
+                autocomplete="family-name"
+                class="form-input pr-10">
+              <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+                <lucide-icon name="user" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+              </div>
+            </div>
+            <div *ngIf="signupForm.get('last_name')?.invalid && signupForm.get('last_name')?.touched" class="form-error text-xs sm:text-sm">
+              {{ getErrorMessage('last_name') }}
+            </div>
+          </div>
+        </div>
+
+        <!-- Username Field -->
+        <div class="form-group">
+          <label class="form-label">Username *</label>
+          <div class="relative">
+            <input
+              formControlName="username"
+              placeholder="Choose a username"
+              autocomplete="username"
+              class="form-input pr-10">
+            <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+              <lucide-icon name="at-sign" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+            </div>
+          </div>
+          <div *ngIf="signupForm.get('username')?.invalid && signupForm.get('username')?.touched" class="form-error text-xs sm:text-sm">
+            {{ getErrorMessage('username') }}
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="form-group">
+          <label class="form-label">Email Address *</label>
+          <div class="relative">
+            <input
+              type="email"
+              formControlName="email"
+              placeholder="Enter your email"
+              autocomplete="email"
+              class="form-input pr-10">
+            <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+              <lucide-icon name="mail" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+            </div>
+          </div>
+          <div *ngIf="signupForm.get('email')?.invalid && signupForm.get('email')?.touched" class="form-error text-xs sm:text-sm">
+            {{ getErrorMessage('email') }}
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="form-group">
+          <label class="form-label">Password *</label>
+          <div class="relative">
+            <input
+              type="password"
+              formControlName="password"
+              placeholder="Create a secure password"
+              autocomplete="new-password"
+              class="form-input pr-10">
+            <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+              <lucide-icon name="lock" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+            </div>
+          </div>
+          <div *ngIf="signupForm.get('password')?.invalid && signupForm.get('password')?.touched" class="form-error text-xs sm:text-sm">
+            {{ getErrorMessage('password') }}
+          </div>
+        </div>
+
+        <!-- Phone Number (Optional) -->
+        <div class="form-group">
+          <label class="form-label">Phone Number (Optional)</label>
+          <div class="relative">
+            <input
+              formControlName="phone_number"
+              placeholder="(555) 123-4567"
+              autocomplete="tel"
+              class="form-input pr-10">
+            <div class="absolute inset-y-0 right-0 pr-2 sm:pr-3 flex items-center pointer-events-none">
+              <lucide-icon name="phone" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400"></lucide-icon>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Picture Upload -->
+        <div class="form-group">
+          <label class="form-label">Profile Picture (Optional)</label>
+          <div class="border-2 border-dashed border-gray-300 rounded-lg p-4 sm:p-6 text-center hover:border-gray-400 transition-colors">
+            <div class="flex flex-col items-center space-y-2 sm:space-y-3">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 bg-gray-100 rounded-full flex items-center justify-center">
+                <lucide-icon name="user" class="w-5 h-5 sm:w-6 sm:h-6 text-gray-600"></lucide-icon>
+              </div>
+              <input
+                type="file"
+                id="avatar"
+                name="avatar"
+                (change)="onFileSelected($event)"
+                accept="image/*"
+                class="hidden"
+                #fileInput>
+              <button
+                type="button"
+                (click)="fileInput.click()"
+                class="btn-secondary flex items-center gap-1.5 sm:gap-2 text-sm sm:text-base">
+                <lucide-icon name="upload" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+                <span>Choose Profile Picture</span>
+              </button>
+              <p class="text-xs sm:text-sm text-gray-500" *ngIf="!avatar">No file selected</p>
+              <p class="text-xs sm:text-sm text-green-600" *ngIf="avatar">{{ avatar.name }}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Error Message -->
+        <div *ngIf="errorMessage" class="flex items-center gap-1.5 sm:gap-2 p-2 sm:p-3 bg-red-50 border border-red-200 rounded-lg text-red-800">
+          <lucide-icon name="alert-circle" class="w-4 h-4 sm:w-5 sm:h-5 text-red-600 flex-shrink-0"></lucide-icon>
+          <span class="text-xs sm:text-sm">{{ errorMessage }}</span>
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          type="submit"
+          [disabled]="isLoading"
+          class="w-full btn-primary flex items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-base">
+          <lucide-icon *ngIf="!isLoading" name="user-plus" class="w-4 h-4 sm:w-5 sm:h-5"></lucide-icon>
+          <div *ngIf="isLoading" class="spinner"></div>
+          <span>{{ isLoading ? 'Creating Account...' : 'Get Started Now' }}</span>
+        </button>
+
+      </form>
+    </div>
+
+    <div class="px-3 sm:px-6 py-3 sm:py-4 border-t border-gray-200 text-center">
+      <p class="text-xs sm:text-sm text-gray-600 mb-2 sm:mb-3">Already have an account?</p>
+      <a routerLink="/login" class="btn-secondary flex items-center justify-center gap-1.5 sm:gap-2 text-sm sm:text-base">
+        <lucide-icon name="log-in" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></lucide-icon>
+        <span>Sign In</span>
+      </a>
+    </div>
+
+  </div>
+</div>

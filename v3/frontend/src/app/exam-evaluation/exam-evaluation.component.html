@@ -1,0 +1,109 @@
+<div class="page-container">
+  <!-- STEP 1 -->
+  <div class="card" *ngIf="currentStep === 1">
+    <div class="card-header">
+      <lucide-icon name="clipboard-list" [size]="24"></lucide-icon>
+      <h2>Évaluation d'examen</h2>
+    </div>
+
+    <div class="form-group">
+      <label>Examen corrigé de référence</label>
+      <textarea [(ngModel)]="exam_reference" placeholder="Collez ici l'examen corrigé avec les réponses et le barème..." rows="10"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Copie de l'étudiant</label>
+      <textarea [(ngModel)]="copie_etudiant" placeholder="Collez ici la copie de l'étudiant à corriger..." rows="10"></textarea>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Matière</label>
+        <input type="text" [(ngModel)]="matiere" placeholder="Ex: Intelligence Artificielle" />
+      </div>
+      <div class="form-group">
+        <label>Barème total</label>
+        <input type="number" [(ngModel)]="bareme" min="1" />
+      </div>
+    </div>
+
+    <button class="btn-primary" (click)="evaluerExam()" [disabled]="isLoading || !exam_reference.trim() || !copie_etudiant.trim()">
+      <lucide-icon name="zap" [size]="18" *ngIf="!isLoading"></lucide-icon>
+      <lucide-icon name="loader-2" [size]="18" *ngIf="isLoading" class="spin"></lucide-icon>
+      {{ isLoading ? 'Correction en cours...' : 'Corriger la copie' }}
+    </button>
+
+    <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  </div>
+
+  <!-- STEP 2 : Résultat -->
+  <div class="card" *ngIf="currentStep === 2 && evaluationResult">
+    <div class="card-header">
+      <lucide-icon name="check-circle" [size]="24"></lucide-icon>
+      <h2>Résultat de la correction</h2>
+    </div>
+
+    <div class="result-header">
+      <div class="student-info">
+        <h3>{{ evaluationResult.nom_etudiant }}</h3>
+        <span>{{ evaluationResult.matiere }}</span>
+      </div>
+      <div class="note-badge">
+        <span class="note">{{ evaluationResult.note_finale }}</span>
+        <span class="bareme">/ {{ evaluationResult.bareme_total }}</span>
+      </div>
+    </div>
+
+    <hr class="separator" />
+
+    <div *ngFor="let ex of evaluationResult.exercices" class="exercice-correction">
+      <div class="ex-header">
+        <h4>Exercice {{ ex.numero }} <span *ngIf="ex.titre">— {{ ex.titre }}</span></h4>
+        <span class="ex-score">{{ ex.points_obtenus }} / {{ ex.points_max }} pts</span>
+      </div>
+
+      <div *ngFor="let sq of ex.sous_questions" class="sq-correction">
+        <div class="sq-header">
+          <span class="sq-badge" [class.correct]="sq.est_correct" [class.incorrect]="!sq.est_correct">
+            {{ sq.est_correct ? '✓' : '✗' }}
+          </span>
+          <strong>Q{{ sq.numero }}</strong>
+          <span class="sq-score">{{ sq.points_obtenus }} / {{ sq.points_max }} pts</span>
+        </div>
+        <div class="sq-details">
+          <p><strong>Réponse étudiant :</strong> {{ sq.reponse_etudiant }}</p>
+          <p><strong>Réponse correcte :</strong> {{ sq.reponse_correcte }}</p>
+          <p class="commentaire"><strong>Commentaire :</strong> {{ sq.commentaire }}</p>
+        </div>
+      </div>
+
+      <p class="ex-commentaire" *ngIf="ex.commentaire_exercice">{{ ex.commentaire_exercice }}</p>
+    </div>
+
+    <hr class="separator" />
+
+    <div class="appreciation">
+      <h4>Appréciation générale</h4>
+      <p>{{ evaluationResult.appreciation_generale }}</p>
+    </div>
+
+    <div class="feedback-section" *ngIf="evaluationResult.points_forts.length > 0">
+      <h4 class="positive">Points forts</h4>
+      <ul><li *ngFor="let pf of evaluationResult.points_forts">{{ pf }}</li></ul>
+    </div>
+
+    <div class="feedback-section" *ngIf="evaluationResult.points_a_ameliorer.length > 0">
+      <h4 class="negative">À améliorer</h4>
+      <ul><li *ngFor="let pa of evaluationResult.points_a_ameliorer">{{ pa }}</li></ul>
+    </div>
+
+    <div class="actions-row">
+      <button class="btn-secondary" (click)="nouvelleEvaluation()">
+        <lucide-icon name="refresh-cw" [size]="16"></lucide-icon> Nouvelle évaluation
+      </button>
+      <button class="btn-primary" routerLink="/exam-evaluations-list" style="width: auto;">
+        <lucide-icon name="list" [size]="16"></lucide-icon> Voir mes corrections
+      </button>
+    </div>
+  </div>
+</div>
